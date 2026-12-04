@@ -1,4 +1,7 @@
+
 @charset "ISO-8859-1";
+
+/* General Reset */
 * {
     margin: 0;
     padding: 0;
@@ -6,6 +9,7 @@
     font-family: 'Segoe UI', Arial, sans-serif;
 }
 
+/* Body */
 body {
     min-height: 100vh;
     display: flex;
@@ -15,6 +19,7 @@ body {
     background: linear-gradient(135deg, #d4fc79, #96e6a1);
 }
 
+/* Registration Container */
 .register-container {
     width: 650px;
     max-width: 100%;
@@ -24,6 +29,7 @@ body {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
+/* Heading */
 h1 {
     text-align: center;
     color: #287a4b;
@@ -36,12 +42,14 @@ h1 {
     margin-bottom: 30px;
 }
 
+/* Form Grid */
 .form-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
 }
 
+/* Input Groups */
 .input-group {
     display: flex;
     flex-direction: column;
@@ -57,6 +65,7 @@ h1 {
     font-weight: 600;
 }
 
+/* Input Fields */
 .input-group input {
     padding: 12px;
     border: 1px solid #cccccc;
@@ -70,6 +79,43 @@ h1 {
     box-shadow: 0 0 5px rgba(54, 162, 105, 0.2);
 }
 
+/* Show / Hide Password Buttons */
+#registerForm button[type="button"] {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-top: 6px;
+    color: #0000ee;
+    font-size: 12px;
+    font-weight: normal;
+    text-decoration: none;
+    cursor: pointer;
+    width: auto;
+    align-self: flex-start;
+    box-shadow: none;
+}
+
+#registerForm button[type="button"]:hover {
+    color: #551a8b;
+    text-decoration: underline;
+}
+/* Password Instructions */
+#registerForm #passwordHelp {
+    font-size: 12px;
+    color: #666666;
+    line-height: 1.5;
+    margin-top: 7px;
+}
+
+/* Password Strength and Match Messages */
+#registerForm #strengthMessage,
+#registerForm #matchMessage {
+    font-size: 12px;
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+/* Register Button */
 .register-btn {
     width: 100%;
     padding: 13px;
@@ -88,6 +134,7 @@ h1 {
     background: #287a4b;
 }
 
+/* Login Link */
 .login-text {
     text-align: center;
     margin-top: 20px;
@@ -105,7 +152,9 @@ h1 {
     text-decoration: underline;
 }
 
+/* Responsive Design */
 @media (max-width: 550px) {
+
     .form-grid {
         grid-template-columns: 1fr;
     }

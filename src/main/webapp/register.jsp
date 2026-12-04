@@ -4,14 +4,12 @@
 
 <!DOCTYPE html>
 <html>
-
 <head>
     <meta charset="UTF-8">
     <title>Registration Status</title>
 
     <link rel="stylesheet" href="register-success.css">
     <link rel="stylesheet" href="register-fail.css">
-
 </head>
 
 <body>
@@ -19,7 +17,7 @@
 <%
 String msg = (String) request.getAttribute("msg");
 
-if(msg != null && msg.contains("successfully")) {
+if (msg != null && msg.contains("successfully")) {
 %>
 
     <div class="success-container">
@@ -42,7 +40,9 @@ if(msg != null && msg.contains("successfully")) {
 
         <h2>Registration Failed!</h2>
 
-        <p>Please try again with valid details.</p>
+        <p>
+            <%= (msg != null) ? msg : "Please try again with valid details." %>
+        </p>
 
         <a href="register.html" class="retry-btn">
             Try Again

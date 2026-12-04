@@ -14,21 +14,29 @@ import jakarta.servlet.http.HttpSession;
 @WebServlet("/edit")
 public class EditServlet extends HttpServlet {
 
+    @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res)
             throws ServletException, IOException {
+
+        res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+        res.setHeader("Pragma", "no-cache");
+        res.setDateHeader("Expires", 0);
 
         HttpSession session = req.getSession(false);
 
         if (session == null || session.getAttribute("ubean") == null) {
-            req.setAttribute("msg", "Session Expired......<br>");
-            req.getRequestDispatcher("Msg.jsp").forward(req, res);
-        } else {
-            UserBean ub = (UserBean) session.getAttribute("ubean");
 
-            String fname = ub.getFname();
-            req.setAttribute("fname", fname);
+            req.setAttribute("msg", "Session Expired...");
+            req.setAttribute("type", "edit");
 
-            req.getRequestDispatcher("editProfile.jsp").forward(req, res);
+            req.getRequestDispatcher("/Msg.jsp").forward(req, res);
+            return;
         }
+
+        UserBean ub = (UserBean) session.getAttribute("ubean");
+
+        req.setAttribute("fname", ub.getFname());
+
+        req.getRequestDispatcher("/editProfile.jsp").forward(req, res);
     }
 }

@@ -1,13 +1,10 @@
 
 <!DOCTYPE html>
 <html>
-
 <head>
     <meta charset="UTF-8">
     <title>User Login</title>
-
-    <link rel="stylesheet" href="login.css">
-
+    <link rel="stylesheet" href="login.css?v=4">
 </head>
 
 <body>
@@ -20,18 +17,36 @@
         <form action="log" method="post">
 
             <div class="input-group">
+
                 <label>User Name</label>
+
                 <input type="text" name="uname"
                        placeholder="Enter your username" required>
+
             </div>
 
             <div class="input-group">
+
                 <label>Password</label>
+
                 <input type="password" name="pword"
+                       id="password"
                        placeholder="Enter your password" required>
+
+                <div class="password-action">
+                    <button type="button" id="toggleBtn"
+                            onclick="togglePassword()">
+                        Show Password
+                    </button>
+                </div>
+
             </div>
 
             <input type="submit" value="Login" class="login-btn">
+
+            <p class="forgot-password">
+                <a href="forgot-password.html">Forgot Password?</a>
+            </p>
 
             <p class="register-text">
                 Don't have an account?
@@ -41,6 +56,31 @@
         </form>
 
     </div>
+
+    <script>
+
+        function togglePassword() {
+
+            const password =
+                document.getElementById("password");
+
+            const button =
+                document.getElementById("toggleBtn");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+                button.textContent = "Hide Password";
+
+            } else {
+
+                password.type = "password";
+                button.textContent = "Show Password";
+
+            }
+        }
+
+    </script>
 
 </body>
 </html>

@@ -1,3 +1,4 @@
+
 package userApp;
 
 import java.io.IOException;
@@ -12,23 +13,30 @@ import jakarta.servlet.http.HttpSession;
 @SuppressWarnings("serial")
 @WebServlet("/view")
 public class ViewProfileServlet extends HttpServlet {
-	protected void doGet(HttpServletRequest req, HttpServletResponse res)
-	        throws ServletException, IOException {
 
-	    HttpSession session = req.getSession(false);
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
 
-	    if (session == null || session.getAttribute("ubean") == null) {
-	        req.setAttribute("msg", "Session expired...<br>");
-	        req.setAttribute("type", "view");
-	        req.getRequestDispatcher("Msg.jsp").forward(req, res);
-	    } else {
-	        UserBean ub = (UserBean) session.getAttribute("ubean");
+        res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+        res.setHeader("Pragma", "no-cache");
+        res.setDateHeader("Expires", 0);
 
-	        String fname = ub.getFname();
-	        req.setAttribute("fname", fname);
+        HttpSession session = req.getSession(false);
 
-	        req.getRequestDispatcher("viewProfile.jsp").forward(req, res);
-	    }
-	}
+        if (session == null || session.getAttribute("ubean") == null) {
 
+            req.setAttribute("msg", "Session expired...");
+            req.setAttribute("type", "view");
+
+            req.getRequestDispatcher("/Msg.jsp").forward(req, res);
+            return;
+        }
+
+        UserBean ub = (UserBean) session.getAttribute("ubean");
+
+        req.setAttribute("fname", ub.getFname());
+
+        req.getRequestDispatcher("/viewProfile.jsp").forward(req, res);
+    }
 }

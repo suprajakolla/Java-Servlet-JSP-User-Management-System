@@ -3,28 +3,60 @@ package userApp;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class DBConnection {
-    public static Connection con = null;
 
-    public DBConnection() {}
-
-    static {
-        try {
-            Class.forName("oracle.jdbc.driver.OracleDriver");
-
-            String dburl = System.getenv("DB_URL");
-            String uname = System.getenv("DB_USERNAME");
-            String pword = System.getenv("DB_PASSWORD");
-
-            con = DriverManager.getConnection(dburl, uname, pword);
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
+    private static final Logger LOGGER =
+            Logger.getLogger(DBConnection.class.getName());
 
     public static Connection getCon() {
-        return con;
+
+        try {
+
+            Class.forName(DBInfo.getDriver());
+
+            Connection con = DriverManager.getConnection(
+                    DBInfo.getDbUrl(),
+                    DBInfo.getUsername(),
+                    DBInfo.getPassword()
+            );
+
+            LOGGER.info("Database connected successfully.");
+
+            return con;
+
+        } catch (ClassNotFoundException e) {
+
+            LOGGER.log(
+                    Level.SEVERE,
+                    "Database JDBC driver not found.",
+                    e
+            );
+
+            return null;
+
+        } catch (SQLException e) {
+
+            LOGGER.log(
+                    Level.SEVERE,
+                    "Database connection failed.",
+                    e
+            );
+
+            return null;
+
+        } catch (IllegalStateException e) {
+
+            LOGGER.log(
+                    Level.SEVERE,
+                    "Database configuration error.",
+                    e
+            );
+
+            return null;
+        }
     }
 }
