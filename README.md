@@ -29,8 +29,7 @@ A web-based User Management System developed using Java Servlets, JSP, HTML and 
 5. **Logout:** Logs the user out of the application.
 
 ## Screenshots
-Screenshots of the application are available in the `screenshots` folder.
-
+Screenshots of the application are available in the image folder.
 ## Author
 Supraja Kolla
 
